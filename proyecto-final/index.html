@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Tienda de Electronica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-logo">
+            <img src="imagenes/logo.png" alt="logo" class="img-logo">
+            <h1>ChipCode</h1>
+        </div>
+        <nav>
+            <a href="#catalogo" class="navegacion">Productos</a>
+            <a href="#nosotros" class="navegacion">Nosotros</a>
+            <a href="#contacto" class="navegacion">Contacto</a>
+        </nav>
+        <div class="header-carrito" id="icono-carrito">
+            <img src="imagenes/carrito-icon.png" alt="Icono Carrito" class="img-carrito">
+            <span id="contador-carrito" class="contador">0</span>
+        </div>
+    </header>
+
+    <main>
+        <section id="catalogo" class="seccion-tienda">
+            <h2>Nuestros Productos</h2>
+            <div id="productos-grid" class="productos-grid">
+                </div>
+        </section>
+
+        <div id="modal-carrito" class="modal oculto">
+            <div class="modal-contenido">
+                <div class="modal-header">
+                    <h3>Tu Carrito</h3>
+                    <button id="btn-cerrar-carrito" class="btn-cerrar">&times;</button>
+                </div>
+                <div id="lista-carrito" class="lista-carrito">
+                    </div>
+                <div class="modal-footer">
+                    <p class="total-texto">Total: $<span id="total-carrito">0</span></p>
+                    <button id="btn-proceder" class="btn-primario">Proceder al pago</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="seccion-pago" class="seccion-pago oculto">
+            <h2>Pago</h2>
+            
+            <div class="barra-progreso">
+                <div class="paso-indicador activo" id="ind-paso1">1. Resumen</div>
+                <div class="paso-indicador" id="ind-paso2">2. Envio</div>
+                <div class="paso-indicador" id="ind-paso3">3. Pago</div>
+                <div class="paso-indicador" id="ind-paso4">4. Confirmacion</div>
+            </div>
+
+            <div id="mensaje-exito" class="alerta-exito oculto">
+                <h3>¡Compra realizada con exito!</h3>
+                <p>Tu pedido va en camino. El carrito se ha limpiado.</p>
+                <button id="btn-volver-tienda" class="btn-secundario">Volver a la tienda</button>
+            </div>
+
+            <form id="formulario-pago">
+                <div class="paso-bloque" id="bloque-paso1">
+                    <h3>Resumen de tu pedido</h3>
+                    <div id="pago-resumen-productos"></div>
+                    <p class="total-destacado">Total a pagar: $<span id="pago-total-paso1">0</span></p>
+                    <div class="botones-flujo">
+                        <button type="button" class="btn-primario" id="btn-paso1-siguiente">Siguiente</button>
+                    </div>
+                </div>
+
+                <div class="paso-bloque oculto" id="bloque-paso2">
+                    <h3>Datos de envio</h3>
+                    <div class="grupo-control">
+                        <label for="envio-nombre">Nombre completo</label>
+                        <input type="text" id="envio-nombre" placeholder="Minimo 3 caracteres">
+                        <span class="error-texto"></span>
+                    </div>
+                    <div class="grupo-control">
+                        <label for="envio-correo">Correo electronico</label>
+                        <input type="text" id="envio-correo" placeholder="ejemplo@correo.com">
+                        <span class="error-texto"></span>
+                    </div>
+                    <div class="grupo-control">
+                        <label for="envio-direccion">Direccion de envio</label>
+                        <input type="text" id="envio-direccion" placeholder="Calle, numero y colonia">
+                        <span class="error-texto"></span>
+                    </div>
+                    <div class="botones-flujo">
+                        <button type="button" class="btn-secundario" id="btn-paso2-atras">Atras</button>
+                        <button type="button" class="btn-primario" id="btn-paso2-siguiente">Siguiente</button>
+                    </div>
+                </div>
+
+                <div class="paso-bloque oculto" id="bloque-paso3">
+                    <h3>Metodo de pago</h3>
+                    <div class="grupo-radio">
+                        <label>
+                            <input type="radio" name="metodo_pago" id="tarjeta" value="Tarjeta de credito" checked>
+                            Tarjeta de credito
+                        </label>
+                        <label>
+                            <input type="radio" name="metodo_pago" id="cheques" value="Cuenta de cheques">
+                            Cuenta de cheques
+                        </label>
+                    </div>
+
+                    <div class="campos-tarjeta" id="contenedor-campos-tarjeta">
+                        <div class="grupo-control">
+                            <label for="tarjeta-numero">Numero de tarjeta</label>
+                            <input type="text" id="tarjeta-numero" placeholder="16 digitos">
+                            <span class="error-texto"></span>
+                        </div>
+                        <div class="grupo-control">
+                            <label for="tarjeta-vence">Fecha de vencimiento</label>
+                            <input type="text" id="tarjeta-vence" placeholder="MM/AA">
+                            <span class="error-texto"></span>
+                        </div>
+                        <div class="grupo-control">
+                            <label for="tarjeta-cvv">CVV</label>
+                            <input type="password" id="tarjeta-cvv" placeholder="3 digitos">
+                            <span class="error-texto"></span>
+                        </div>
+                    </div>
+
+                    <div class="botones-flujo">
+                        <button type="button" class="btn-secundario" id="btn-paso3-atras">Atras</button>
+                        <button type="button" class="btn-primario" id="btn-paso3-siguiente">Siguiente</button>
+                    </div>
+                </div>
+
+                <div class="paso-bloque oculto" id="bloque-paso4">
+                    <h3>Revisa tu orden antes de confirmar</h3>
+                    <div class="resumen-final-caja">
+                        <h4>Productos:</h4>
+                        <div id="final-lista-productos"></div>
+                        <p><strong>Total:</strong> $<span id="final-total">0</span></p>
+                        <hr>
+                        <h4>Informacion de Entrega:</h4>
+                        <p><strong>Receptor:</strong> <span id="final-nombre"></span> (<span id="final-correo"></span>)</p>
+                        <p><strong>Direccion:</strong> <span id="final-direccion"></span></p>
+                        <hr>
+                        <h4>Metodo de Pago:</h4>
+                        <p><strong>Seleccionado:</strong> <span id="final-metodo"></span></p>
+                    </div>
+                    <div class="botones-flujo">
+                        <button type="button" class="btn-secundario" id="btn-paso4-atras">Atras</button>
+                        <button type="submit" class="btn-primario" id="btn-confirmar">Confirmar transferencia</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Siguenos en nuestras redes sociales oficiales</p>
+        <div class="redes">
+            <a href="https://www.facebook.com/profile.php?id=100073895161601">Facebook</a> | <a href="https://www.instagram.com/lj_arz?igsh=cjY2Y3htdjc3N3Nt">Instagram</a>
+        </div>
+        <p class="copyright">ChipCode &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
