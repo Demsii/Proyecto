@@ -1,10 +1,10 @@
 const productos = [
-    { id: 1, nombre: 'Arduino UNO R3', precio: 179.99, imagen: 'imagenes/arduino.png' },
-    { id: 2, nombre: 'Raspberry pi Pico', precio: 449.99, imagen: 'imagenes/raspberry.webp' },
-    { id: 3, nombre: 'ESP-32 Cam', precio: 339.99, imagen: 'imagenes/esp32.webp' },
-    { id: 4, nombre: 'Protoboard 830pts', precio: 99.99, imagen: 'imagenes/protoboard.webp' },
-    { id: 5, nombre: 'Sensor infrarrojo FC-51', precio: 14.99, imagen: 'imagenes/FC-51.webp' },
-    { id: 6, nombre: 'Jumpers Dupond variados', precio: 124.99, imagen: 'imagenes/jumpers.webp' }
+    { id: 1, nombre: 'Arduino UNO R3', precio: 179.99, imagen: 'proyecto-final/imagenes/arduino.png' },
+    { id: 2, nombre: 'Raspberry pi Pico', precio: 449.99, imagen: 'proyecto-final/imagenes/raspberry.webp' },
+    { id: 3, nombre: 'ESP-32 Cam', precio: 339.99, imagen: 'proyecto-final/imagenes/esp32.webp' },
+    { id: 4, nombre: 'Protoboard 830pts', precio: 99.99, imagen: 'proyecto-final/imagenes/protoboard.webp' },
+    { id: 5, nombre: 'Sensor infrarrojo FC-51', precio: 14.99, imagen: 'proyecto-final/imagenes/FC-51.webp' },
+    { id: 6, nombre: 'Jumpers Dupond variados', precio: 124.99, imagen: 'proyecto-final/imagenes/jumpers.webp' }
 ];
 
 let carrito = [];
